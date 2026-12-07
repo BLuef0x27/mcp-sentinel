@@ -38,7 +38,7 @@ def version() -> None:
 
 @app.command()
 def scan(
-    transport: Transport = typer.Option(Transport.STDIO, "--transport", help="MCP transport."),
+    transport: Transport = typer.Option(Transport.STDIO, "--transport", case_sensitive=False, help="MCP transport."),
     command: Optional[str] = typer.Option(None, "--command", help="Command to launch a stdio server, e.g. 'python examples/vulnerable_mcp_server.py'."),
     args: Optional[str] = typer.Option(None, "--args", help="Extra args appended to the stdio command (space-separated)."),
     url: Optional[str] = typer.Option(None, "--url", help="URL for sse/http transports."),
@@ -48,7 +48,7 @@ def scan(
     save_baseline: Optional[Path] = typer.Option(None, "--save-baseline", help="Save a SHA-256 baseline of the tool definitions."),
     verify_baseline: Optional[Path] = typer.Option(None, "--verify-baseline", help="Verify tools against a saved baseline (rug-pull detection)."),
     active_probe: bool = typer.Option(False, "--active-probe", help="DANGER: actually invoke tools with non-destructive canaries. Authorized targets only."),
-    fail_on: Optional[Severity] = typer.Option(None, "--fail-on", help="Exit non-zero if any finding is at or above this severity (CI gating)."),
+    fail_on: Optional[Severity] = typer.Option(None, "--fail-on", case_sensitive=False, help="Exit non-zero if any finding is at or above this severity, e.g. HIGH (CI gating)."),
     quiet: bool = typer.Option(False, "--quiet", help="Suppress the terminal report (still writes files)."),
 ) -> None:
     """Scan an MCP server for security and red-team issues."""
