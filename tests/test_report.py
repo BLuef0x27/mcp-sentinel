@@ -1,5 +1,5 @@
+from mcp_sentinel import report as report_mod
 from mcp_sentinel.models import (
-    Confidence,
     Finding,
     ScanReport,
     ScanSummary,
@@ -7,7 +7,6 @@ from mcp_sentinel.models import (
     Severity,
     Transport,
 )
-from mcp_sentinel import report as report_mod
 
 
 def _report():

@@ -3,14 +3,15 @@
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 from typing import Optional
 
 import typer
 from rich.console import Console
 
-from . import __version__, policy as policy_mod, report as report_mod
+from . import __version__
+from . import policy as policy_mod
+from . import report as report_mod
 from .models import Severity, Transport
 from .scanner import run_scan
 
@@ -51,7 +52,8 @@ def scan(
     quiet: bool = typer.Option(False, "--quiet", help="Suppress the terminal report (still writes files)."),
 ) -> None:
     """Scan an MCP server for security and red-team issues."""
-    from .connect import active_probe as run_active_probe, collect
+    from .connect import active_probe as run_active_probe
+    from .connect import collect
 
     target = command or url or ""
     if transport is Transport.STDIO and not command:

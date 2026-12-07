@@ -21,7 +21,6 @@ import base64
 import binascii
 import re
 import unicodedata
-from typing import Any
 
 from ..models import Confidence, Finding, Severity, ToolDefinition
 from .util import iter_string_fields, truncate

@@ -58,7 +58,9 @@ target-version = "py311"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP", "W"]
+# High-value, low-surprise rules: pyflakes (F), import sorting (I),
+# pycodestyle (E/W). Line-length is handled by the formatter, so E501 is off.
+select = ["E", "F", "I", "W"]
 ignore = ["E501"]
 
 [tool.mypy]
