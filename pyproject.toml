@@ -51,6 +51,10 @@ packages = ["src/mcp_sentinel"]
 pythonpath = ["src"]
 testpaths = ["tests"]
 addopts = "-ra"
+# Tests drive async code via anyio.run() in sync test functions, so no
+# pytest-asyncio event-loop fixtures are used; pin the scope to silence its
+# "unset default fixture loop scope" deprecation warning.
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 line-length = 110

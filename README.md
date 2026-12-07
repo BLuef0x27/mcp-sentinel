@@ -1,5 +1,9 @@
 # mcp-sentinel
 
+[![CI](https://github.com/BLuef0x27/mcp-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/BLuef0x27/mcp-sentinel/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 **Security scanner and least-privilege policy generator for Model Context Protocol (MCP) servers.**
 
 `mcp-sentinel` connects to a local (stdio) or remote (SSE / streamable-HTTP) MCP
