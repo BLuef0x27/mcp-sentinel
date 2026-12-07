@@ -1,0 +1,32 @@
+# Convenience wrapper: build the image and run an end-to-end scan of the
+# bundled vulnerable demo server, writing reports into ./out.
+#
+#   docker compose run --rm scan
+#
+services:
+  scan:
+    build: .
+    image: mcp-sentinel:latest
+    volumes:
+      - ./out:/app/out
+    command:
+      - scan
+      - --transport
+      - stdio
+      - --command
+      - "python examples/vulnerable_mcp_server.py"
+      - --output-json
+      - out/report.json
+      - --output-md
+      - out/report.md
+      - --generate-policy
+      - out/policy.json
+
+  # Interactive shell for ad-hoc scans.
+  shell:
+    build: .
+    image: mcp-sentinel:latest
+    entrypoint: ["/bin/bash"]
+    volumes:
+      - ./out:/app/out
+    profiles: ["tools"]

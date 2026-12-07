@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-sentinel"
+version = "0.1.0"
+description = "Security scanner and least-privilege policy generator for Model Context Protocol (MCP) servers."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "mcp-sentinel contributors" }]
+keywords = ["mcp", "security", "red-team", "llm", "owasp", "mitre-atlas", "fde"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Topic :: Security",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "mcp>=2.3.0",
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "pydantic>=2.6.0",
+    "anyio>=4.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+]
+
+[project.scripts]
+mcp-sentinel = "mcp_sentinel.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/BLuef0x27/mcp-sentinel"
+Repository = "https://github.com/BLuef0x27/mcp-sentinel"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_sentinel"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["mcp_sentinel"]
+ignore_missing_imports = true
