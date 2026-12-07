@@ -22,6 +22,9 @@ report.md
 policy.json
 baseline.json
 
+# ad-hoc CI run-log dumps (e.g. 47905535921.txt), never part of the project
+/[0-9]*.txt
+
 # Editor / OS
 .idea/
 .vscode/
